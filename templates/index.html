@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 mt-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-4 fw-bold" style="line-height: 1.2;">Secure Your Files on the <br><span class="text-success"
+                style="text-shadow: 0 0 20px rgba(0, 255, 106, 0.5);">Blockchain</span></h1>
+        <p class="lead mt-4 mb-5 text-light" style="font-size: 1.25rem;">Experience immutable, secure, and transparent
+            file storage. Every upload is
+            cryptographically hashed and permanently recorded on our distributed ledger.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary-custom btn-lg px-4 me-md-2 rounded-pill">Get
+                Started Free</a>
+            <a href="{{ url_for('about') }}" class="btn btn-secondary-custom btn-lg px-4 rounded-pill">How it Works</a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <div class="glass-panel d-inline-block text-start p-4 w-75 position-relative"
+            style="box-shadow: 0 0 40px rgba(0,255,106,0.15), inset 0 0 20px rgba(0,255,106,0.05);">
+            <i class="bi bi-shield-check display-1 text-success position-absolute top-0 end-0 m-3 opacity-50"
+                style="filter: blur(2px);"></i>
+            <h4 class="mb-3"><i class="bi bi-link text-success me-2"></i> Latest Block</h4>
+            <div class="font-monospace text-light small mb-2">Index: <span class="text-success fw-bold">#14092</span>
+            </div>
+            <div class="font-monospace text-muted small mb-2 text-truncate">Prev: a8f4...9c21</div>
+            <div class="p-3 bg-dark rounded border border-secondary font-monospace text-warning small"
+                style="word-break: break-all;">
+                Hash: 7cfb8f2d5a91b...e4a7d2f9b8c1
+            </div>
+            <div class="mt-3 text-end"><small class="text-success"><i class="bi bi-check-circle"></i> Verified</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 text-center g-4">
+    <div class="col-md-4">
+        <div class="glass-panel h-100">
+            <i class="bi bi-lock text-success display-4 mb-3 d-inline-block"
+                style="filter: drop-shadow(0 0 15px rgba(0, 255, 106, 0.5));"></i>
+            <h3 class="fw-bold">Immutable Security</h3>
+            <p class="text-muted">Files are hashed using SHA-256 and chained. Modifying a single bit changes the hash,
+                alerting the system instantly.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel h-100">
+            <i class="bi bi-key text-success display-4 mb-3 d-inline-block"
+                style="filter: drop-shadow(0 0 15px rgba(0, 255, 106, 0.5));"></i>
+            <h3 class="fw-bold">Advanced Recovery</h3>
+            <p class="text-muted">Forget a file password? Recover access seamlessly through account-level validation or
+                metadata verification.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel h-100">
+            <i class="bi bi-graph-up text-success display-4 mb-3 d-inline-block"
+                style="filter: drop-shadow(0 0 15px rgba(0, 255, 106, 0.5));"></i>
+            <h3 class="fw-bold">Full Transparency</h3>
+            <p class="text-muted">View the entire blockchain history and audit all file storage events to guarantee
+                complete data integrity.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

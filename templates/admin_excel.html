@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Database Schema - Admin - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        <a href="{{ url_for('admin') }}" class="text-decoration-none text-muted mb-2 d-inline-block"><i
+                class="bi bi-arrow-left"></i> Back to Dashboard</a>
+        <h2><i class="bi bi-file-earmark-excel-fill text-success me-2"></i>Excel Schema Viewer</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4 mb-md-0">
+        <div class="glass-panel text-start h-100">
+            <h5 class="mb-4">Database Structure Information</h5>
+            <p class="text-muted small">Our blockchain file system utilizes <code>openpyxl</code> to manage data
+                seamlessly within structured Excel workbooks located in the secluded <code>data/</code> directory.</p>
+
+            <div class="list-group list-group-flush bg-transparent">
+                {% for db_name, cols in schemas.items() %}
+                <div class="list-group-item bg-transparent text-light border-secondary">
+                    <i class="bi bi-table text-success me-2"></i> {{ db_name }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="alert alert-warning mt-4 small border-warning bg-transparent text-warning text-start">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> Do not attempt to modify these files directly via
+                standard Excel software while the server is active, to prevent corrupting the cryptographic links.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        {% for db_name, db_info in schemas.items() %}
+        <div class="glass-panel text-start mb-4 p-0 overflow-hidden">
+            <div class="p-3" style="background: rgba(40, 167, 69, 0.1);">
+                <h5 class="mb-0">{{ db_name }} Schema & Data</h5>
+            </div>
+
+            <div class="p-3">
+                <h6 class="text-success mb-3"><i class="bi bi-layout-text-window-reverse me-2"></i>Columns (Schema)</h6>
+                <div class="mb-4">
+                    {% for col in db_info.cols %}
+                    <span class="badge border border-secondary text-muted fs-6 mb-2 me-2 p-2 fw-normal">
+                        <i class="bi bi-kanban"></i> {{ col }}
+                    </span>
+                    {% endfor %}
+                </div>
+
+                <h6 class="text-success mb-3"><i class="bi bi-table me-2"></i>Raw Data ({{ db_info.data|length }} rows)
+                </h6>
+                {% if db_info.data %}
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-dark table-striped table-hover table-bordered mb-0 small"
+                        style="white-space: nowrap;">
+                        <thead>
+                            <tr>
+                                {% for col in db_info.cols %}
+                                <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in db_info.data %}
+                            <tr>
+                                {% for cell in row %}
+                                <td class="text-truncate" style="max-width: 200px;" title="{{ cell }}">{{ cell }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-secondary bg-transparent border-secondary text-muted text-center py-4 mb-0">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i> No data rows found in this file.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Support - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <div class="glass-panel text-center mb-5">
+            <h1 class="mb-3">Get in <span class="text-highlight">Touch</span></h1>
+            <p class="text-muted lead mb-0">Have questions about our blockchain architecture or need support with your
+                vault? We're here to help.</p>
+        </div>
+
+        <div class="row g-4 flex-md-row-reverse">
+            <!-- Contact Info -->
+            <div class="col-md-5">
+                <div class="glass-panel h-100 text-start">
+                    <h4 class="mb-4">Contact Information</h4>
+
+                    <div class="d-flex mb-4">
+                        <div class="bg-dark rounded p-3 me-3 border border-secondary text-primary d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i class="bi bi-envelope-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1 text-light">Email Support</h6>
+                            <p class="text-muted small mb-0">support@blockdrive.local</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="bg-dark rounded p-3 me-3 border border-secondary text-success d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i class="bi bi-geo-alt-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1 text-light">Headquarters</h6>
+                            <p class="text-muted small mb-0">Cryptographic Valley<br>128 SHA Avenue, Sector B2</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex">
+                        <div class="bg-dark rounded p-3 me-3 border border-secondary text-warning d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i class="bi bi-telephone-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1 text-light">Emergency Hot Line</h6>
+                            <p class="text-muted small mb-0">1-800-BLOCK-SEC</p>
+                            <small class="text-danger fst-italic">For critical data breaches only</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-7">
+                <div class="glass-panel h-100 text-start">
+                    <h4 class="mb-4">Send us a Message</h4>
+                    <form action="#" method="get"
+                        onsubmit="event.preventDefault(); alert('Message sent to support queue!'); this.reset();">
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="name" class="form-label text-muted">Full Name</label>
+                                <input type="text" class="form-control form-control-glass" id="name" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label text-muted">Email Address</label>
+                                <input type="email" class="form-control form-control-glass" id="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label text-muted">Subject</label>
+                            <select class="form-select form-control-glass" id="subject" required>
+                                <option value="" selected disabled>Select an inquiry type...</option>
+                                <option value="support">Technical Support</option>
+                                <option value="recovery">Account Recovery Assistance</option>
+                                <option value="billing">Enterprise Architecture setup</option>
+                                <option value="other">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label text-muted">Message</label>
+                            <textarea class="form-control form-control-glass" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom px-4 py-2 rounded-pill fw-bold w-100"><i
+                                class="bi bi-send me-2"></i> Transmit Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

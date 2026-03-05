@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}System Features - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="glass-panel text-center mb-5">
+    <h1 class="mb-3">Powerful <span class="text-highlight">Features</span></h1>
+    <p class="text-muted lead">Why our blockchain-based storage is the future of data security.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-primary">
+                <i class="bi bi-shield-check fs-2"></i>
+            </div>
+            <h4>Cryptographic Immutability</h4>
+            <p class="text-muted small">Every file's state is recorded on an immutable ledger. Modifications are
+                impossible without detection, ensuring 100% data integrity.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-warning">
+                <i class="bi bi-key fs-2"></i>
+            </div>
+            <h4>Dual-Layer Security</h4>
+            <p class="text-muted small">Protect files with your primary account authentication, and optionally add a
+                second specific password required for direct decryption and download.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-info">
+                <i class="bi bi-life-preserver fs-2"></i>
+            </div>
+            <h4>Smart Recovery Protocols</h4>
+            <p class="text-muted small">Lost a password? Utilize metadata verification (exact byte size & original
+                filename) or primary account validation to recover access to locked files.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-success">
+                <i class="bi bi-speedometer fs-2"></i>
+            </div>
+            <h4>Fast & Responsive UI</h4>
+            <p class="text-muted small">A modern, glass-morphism interface structured with binary matrix aesthetics
+                guarantees an immersive user experience without sacrificing speed.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-danger">
+                <i class="bi bi-file-earmark-bar-graph fs-2"></i>
+            </div>
+            <h4>Comprehensive Admin Insights</h4>
+            <p class="text-muted small">Administrators receive total network visibility, observing block additions,
+                system storage capacities, and user registration analytics.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 text-start">
+            <div class="bg-dark rounded d-inline-block p-3 mb-3 border border-secondary text-light">
+                <i class="bi bi-diagram-3 fs-2"></i>
+            </div>
+            <h4>Transparent Architecture</h4>
+            <p class="text-muted small">The entire blockchain ledger architecture is auditable. See how blocks connect
+                directly via SHA-256 hashes linking back to the Genesis Block.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

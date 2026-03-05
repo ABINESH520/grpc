@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Recover File Metadata - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-panel text-center">
+            <i class="bi bi-file-earmark-bar-graph display-4 text-info mb-3"></i>
+            <h2 class="mb-4">Metadata Recovery</h2>
+            <p class="text-muted mb-4">If you cannot access your file via password, prove ownership by providing the
+                exact original filename and the precise size in bytes.</p>
+
+            <form method="POST" action="{{ url_for('recovery_details', file_id=file.FileID) }}" class="text-start">
+                <div class="mb-3">
+                    <label for="original_filename" class="form-label text-muted">Exact Original Filename</label>
+                    <input type="text" class="form-control form-control-glass" id="original_filename"
+                        name="original_filename" placeholder="e.g. document123.pdf" required>
+                    <div class="form-text text-muted small"><i class="bi bi-info-circle"></i> Must include the file
+                        extension. Case-sensitive.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="file_size_bytes" class="form-label text-muted">Exact Size (Bytes)</label>
+                    <input type="number" class="form-control form-control-glass font-monospace text-warning"
+                        id="file_size_bytes" name="file_size_bytes" placeholder="e.g. 140294" required>
+                    <div class="form-text text-muted small"><i class="bi bi-info-circle"></i> Look at the file details
+                        on your computer to find the exact byte count.</div>
+                </div>
+                <div class="mb-4">
+                    <label for="download_passcode" class="form-label text-muted">ZIP Passcode</label>
+                    <input type="password" class="form-control form-control-glass"
+                        id="download_passcode" name="download_passcode" required>
+                    <div class="form-text text-muted small"><i class="bi bi-info-circle"></i> You will use this passcode when opening the ZIP.</div>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-info py-2 fw-bold text-dark rounded-pill">
+                        Verify Metadata & Download ZIP <i class="bi bi-cloud-download ms-2"></i>
+                    </button>
+                </div>
+
+                <div class="text-center small mt-3 d-flex justify-content-between">
+                    <a href="{{ url_for('recovery_default', file_id=file.FileID) }}"
+                        class="text-warning text-decoration-none">Try Account Password instead</a>
+                    <a href="{{ url_for('file_details', file_id=file.FileID) }}"
+                        class="text-muted text-decoration-none">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

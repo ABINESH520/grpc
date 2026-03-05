@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}About Blockchain Storage - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <div class="glass-panel text-start">
+            <h1 class="mb-4 text-center">Understanding <span class="text-highlight">Blockchain Storage</span></h1>
+
+            <div class="row mt-5 align-items-center">
+                <div class="col-md-5 text-center mb-4 mb-md-0">
+                    <i class="bi bi-bricks display-1 text-primary"></i>
+                </div>
+                <div class="col-md-7">
+                    <h3>What is a Block?</h3>
+                    <p class="text-muted lh-lg">In our system, every time you upload a file, a 'block' of data is
+                        created. This block contains the file's metadata, sizing information, its unique cryptographc
+                        hash (SHA-256), and the exact timestamp of the upload.</p>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-5 w-75 mx-auto">
+
+            <div class="row align-items-center flex-md-row-reverse">
+                <div class="col-md-5 text-center mb-4 mb-md-0">
+                    <i class="bi bi-link-45deg display-1 text-warning"></i>
+                </div>
+                <div class="col-md-7">
+                    <h3>The Chain Concept</h3>
+                    <p class="text-muted lh-lg">What makes it a blockchain is how these blocks connect. Every new block
+                        we create looks at the block that came immediately before it, takes that block's unique hash,
+                        and embeds it into its own mathematical formula. If anyone attempts to secretly alter a previous
+                        file or block, its hash changes, instantly breaking the mathematical link to the next block and
+                        exposing the tampering.</p>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-5 w-75 mx-auto">
+
+            <div class="row align-items-center">
+                <div class="col-md-5 text-center mb-4 mb-md-0">
+                    <i class="bi bi-shield-lock display-1 text-success"></i>
+                </div>
+                <div class="col-md-7">
+                    <h3>Unbreakable Hashing (SHA-256)</h3>
+                    <p class="text-muted lh-lg">We utilize the SHA-256 algorithm. It takes your file, regardless of its
+                        size, and compresses its identity into a 64-character string. Changing even a single pixel in an
+                        image or a single letter in a text document completely changes this 64-character footprint.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ url_for('signup') }}" class="btn btn-primary-custom btn-lg rounded-pill px-5">Join the
+                    Network Today <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

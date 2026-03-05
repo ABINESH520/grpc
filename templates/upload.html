@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Upload - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="glass-panel text-center">
+            <div class="mb-4">
+                <i class="bi bi-cloud-arrow-up display-3 text-success"
+                    style="filter: drop-shadow(0 0 15px rgba(0, 255, 106, 0.6));"></i>
+                <h2 class="mt-2">Upload to Blockchain</h2>
+                <p class="text-muted">Files are permanently hashed to the ledger for verifiable integrity.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="text-start">
+
+                <div class="upload-area mb-4" id="uploadArea">
+                    <input type="file" id="fileInput" name="file" style="display: none;" required>
+                    <div id="fileNameDisplay">
+                        <i class="bi bi-cloud-arrow-up fs-1 text-muted"></i><br>
+                        Click or drag file here to upload
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="passwordProtect"
+                            onchange="document.getElementById('pwdBlock').style.display = this.checked ? 'block' : 'none'">
+                        <label class="form-check-label text-warning fw-bold" for="passwordProtect"><i
+                                class="bi bi-shield-lock me-1"></i> Add File-Specific Password (Optional)</label>
+                    </div>
+
+                    <div id="pwdBlock" style="display: none;" class="mt-3 p-3 border border-warning rounded bg-dark">
+                        <label for="file_password" class="form-label text-warning small">File Password</label>
+                        <input type="password" class="form-control form-control-glass border-warning" id="file_password"
+                            name="file_password" placeholder="Leave empty for account-only protection">
+                        <div class="form-text text-muted">If set, this password will be required to download the file
+                            directly.</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info bg-transparent border-info text-light small d-flex align-items-center">
+                    <i class="bi bi-info-circle fs-4 me-3 text-info"></i>
+                    <div>
+                        <strong>Notice:</strong> Max upload size is 16MB. The file's SHA-256 hash will be calculated and
+                        cryptographically linked to the previous block in the ledger.
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary-custom py-3 rounded-pill fs-5 fw-bold"
+                        onclick="this.innerHTML='<span class=\'spinner-border spinner-border-sm me-2\' role=\'status\' aria-hidden=\'true\'></span>Encrypting & Storing...'; this.classList.add('disabled'); this.form.submit();">
+                        <i class="bi bi-lock-fill me-2"></i> Secure & Store File
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

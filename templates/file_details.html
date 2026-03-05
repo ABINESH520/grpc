@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}File Details - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('file_list') }}" class="text-decoration-none text-light"><i class="bi bi-arrow-left"></i> Back
+        to Files</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <!-- Main Details Card -->
+        <div class="glass-panel h-100 position-relative text-start">
+            <h3 class="mb-4"><i class="bi bi-file-earmark-medical text-highlight me-2"></i> File Metadata</h3>
+
+            <table class="table table-borderless table-glass">
+                <tbody>
+                    <tr>
+                        <td class="text-muted w-25">Filename</td>
+                        <td class="fw-bold fs-5">{{ file.OriginalName }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Storage ID</td>
+                        <td class="font-monospace text-warning">{{ file.FileID }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Size</td>
+                        <td>{{ file.FormattedSize }} ({{ file.FileSize }} bytes)</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Upload Date</td>
+                        <td>{{ file.UploadDate.replace('T', ' ') }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Security Policy</td>
+                        <td>
+                            {% if file.FilePasswordHash %}
+                            <span class="text-warning"><i class="bi bi-shield-lock-fill"></i> Password Required</span>
+                            {% else %}
+                            <span class="text-success"><i class="bi bi-shield-check"></i> Standard Security</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-4 pt-3 border-top" style="border-color: var(--glass-border) !important;">
+                <h5 class="mb-3"><i class="bi bi-link"></i> Blockchain Record</h5>
+                <div class="bg-dark rounded p-3 position-relative">
+                    <div class="text-muted small mb-1">Block Hash (SHA-256)</div>
+                    <div class="font-monospace text-light h5 mb-0" id="txHash" style="word-break: break-all;">
+                        {{ file.BlockchainHash }}
+                    </div>
+                    <button class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-2"
+                        onclick="copyToClipboard('txHash')">
+                        <i class="bi bi-clipboard"></i> Copy
+                    </button>
+                </div>
+                <div class="alert alert-success mt-3 mb-0 py-2 d-flex align-items-center bg-transparent border-success">
+                    <i class="bi bi-check-circle-fill me-2 fs-4"></i>
+                    <div>Ledger entry confirmed and cryptographically verified.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <!-- Actions Card -->
+        <div class="glass-panel h-100 d-flex flex-column text-start">
+            <h4 class="mb-4"><i class="bi bi-lightning text-warning me-2"></i> Actions</h4>
+
+            <a href="{{ url_for('hash_preview', file_id=file.FileID) }}"
+                class="btn btn-primary-custom btn-lg w-100 mb-3 rounded shadow-sm text-start">
+                <i class="bi bi-download me-2"></i> Download File
+            </a>
+
+            <hr class="w-100 text-muted my-4">
+
+            <h6 class="text-muted mb-3"><i class="bi bi-life-preserver"></i> Recovery Options</h6>
+            <p class="small text-muted mb-3">If you forgot your file-specific password, you can use these methods to
+                recover access.</p>
+
+            <a href="{{ url_for('recovery_default', file_id=file.FileID) }}"
+                class="btn btn-outline-light w-100 mb-2 border-secondary text-start">
+                <i class="bi bi-key me-2"></i> Use Account Password
+            </a>
+
+            <a href="{{ url_for('recovery_details', file_id=file.FileID) }}"
+                class="btn btn-outline-light w-100 border-secondary text-start">
+                <i class="bi bi-file-earmark-bar-graph me-2"></i> Verify File Details
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

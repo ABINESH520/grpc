@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-panel text-center">
+            <i class="bi bi-person-plus display-4 text-success mb-3"
+                style="filter: drop-shadow(0 0 10px rgba(0, 255, 106, 0.5));"></i>
+            <h2 class="mb-4">Create an Account</h2>
+            <form method="POST" action="{{ url_for('signup') }}" class="text-start">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="username" class="form-label text-dark">Username</label>
+                        <input type="text" class="form-control form-control-glass" id="username" name="username"
+                            required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label text-dark">Email address</label>
+                        <input type="email" class="form-control form-control-glass" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="password" class="form-label text-dark">Password</label>
+                        <input type="password" class="form-control form-control-glass" id="password" name="password"
+                            required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="confirm_password" class="form-label text-dark">Confirm Password</label>
+                        <input type="password" class="form-control form-control-glass" id="confirm_password"
+                            name="confirm_password" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="security_question" class="form-label text-dark">Security Question (For
+                        Recovery)</label>
+                    <select class="form-select form-control-glass" id="security_question" name="security_question"
+                        required>
+                        <option value="" selected disabled>Choose a question...</option>
+                        <option value="What was your childhood nickname?">What was your childhood nickname?</option>
+                        <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                        <option value="What was the name of your first pet?">What was the name of your first pet?
+                        </option>
+                        <option value="What city were you born in?">What city were you born in?</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="security_answer" class="form-label text-dark">Security Answer</label>
+                    <input type="text" class="form-control form-control-glass" id="security_answer"
+                        name="security_answer" required>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary-custom py-2 rounded-pill">Create Account <i
+                            class="bi bi-check-circle ms-2"></i></button>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="button" class="btn btn-outline-primary py-2 rounded-pill"
+                        onclick="downloadAccountInfo()">
+                        <i class="bi bi-download me-2"></i>Download Account Info
+                    </button>
+                </div>
+
+                <div class="text-center small">
+                    <span class="text-muted">Already have an account?</span>
+                    <a href="{{ url_for('login') }}" class="text-highlight text-decoration-none ms-1">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function downloadAccountInfo() {
+        // Get form values
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const securityQuestion = document.getElementById('security_question').value;
+        const securityAnswer = document.getElementById('security_answer').value;
+
+        // Check if required fields are filled
+        if (!username || !email || !password) {
+            alert('Please fill in all required fields before downloading account information.');
+            return;
+        }
+
+        // Create account information text
+        const accountInfo = `BlockDrive Account Information
+============================
+Username: ${username}
+Email: ${email}
+Password: ${password}
+Security Question: ${securityQuestion}
+Security Answer: ${securityAnswer}
+
+Created on: ${new Date().toLocaleDateString()}
+
+Please keep this information secure and do not share it with anyone.`;
+
+        // Create blob and download
+        const blob = new Blob([accountInfo], { type: 'text/plain' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `BlockDrive_Account_${username}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+    }
+</script>
+{% endblock %}

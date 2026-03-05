@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Recover File - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-panel text-center">
+            <i class="bi bi-key display-4 text-warning mb-3"></i>
+            <h2 class="mb-4">Account Validate Recovery</h2>
+            <p class="text-muted mb-4">Validate your primary account password to bypass the forgotten file password for
+                <strong>{{ file.OriginalName }}</strong>.</p>
+
+            <form method="POST" action="{{ url_for('recovery_default', file_id=file.FileID) }}" class="text-start">
+                <div class="mb-4">
+                    <label for="account_password" class="form-label text-muted">Account Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0"
+                            style="border-color: var(--glass-border); color: var(--highlight-color);"><i
+                                class="bi bi-lock-fill"></i></span>
+                        <input type="password" class="form-control form-control-glass border-start-0 ps-0"
+                            id="account_password" name="account_password" required autofocus>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="download_passcode" class="form-label text-muted">ZIP Passcode (Optional)</label>
+                    <input type="password" class="form-control form-control-glass"
+                        id="download_passcode" name="download_passcode"
+                        placeholder="Leave empty to reuse account password">
+                    <div class="form-text text-muted small">Used when opening the downloaded ZIP file.</div>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-warning py-2 fw-bold text-dark rounded-pill">
+                        <i class="bi bi-unlock ms-2"></i> Authenticate & Download ZIP
+                    </button>
+                </div>
+                <div class="text-center small mt-3 d-flex justify-content-between">
+                    <a href="{{ url_for('recovery_details', file_id=file.FileID) }}"
+                        class="text-info text-decoration-none">Try Details Method instead</a>
+                    <a href="{{ url_for('file_details', file_id=file.FileID) }}"
+                        class="text-muted text-decoration-none">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

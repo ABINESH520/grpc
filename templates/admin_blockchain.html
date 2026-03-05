@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Blockchain Ledger - Admin - BlockDrive{% endblock %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        <a href="{{ url_for('admin') }}" class="text-decoration-none text-muted mb-2 d-inline-block"><i
+                class="bi bi-arrow-left"></i> Back to Dashboard</a>
+        <h2><i class="bi bi-diagram-3-fill text-success me-2"></i>Immutable Ledger Explorer</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="timeline position-relative ps-4 ps-md-5 my-4">
+
+            {% for block in blockchain|reverse %}
+            <div class="block w-100 text-start">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0 text-success fw-bold">Block #{{ block.Index }}</h5>
+                    <span class="badge border border-secondary text-muted">{{ block.Timestamp.replace('T', ' ')
+                        }}</span>
+                </div>
+
+                <hr class="border-secondary mt-2 mb-3">
+
+                <div class="mb-3">
+                    <strong class="text-muted small text-uppercase">Data Payload</strong>
+                    <div class="bg-dark p-2 rounded mt-1 font-monospace text-light small border border-secondary">
+                        {{ block.Data }}
+                    </div>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-12">
+                        <strong class="text-muted small text-uppercase">Previous Hash Reference</strong>
+                        <div class="font-monospace text-muted small bg-black p-1 px-2 rounded mt-1 hash-text">
+                            {{ block.PreviousHash }}
+                        </div>
+                    </div>
+                    <div class="col-12 mt-2">
+                        <strong class="text-muted small text-uppercase">Current Block Hash (SHA-256)</strong>
+                        <div class="font-monospace text-warning small bg-black p-1 px-2 rounded mt-1 hash-text">
+                            {{ block.Hash }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        border-left: 2px solid var(--success-color);
+    }
+
+    .block::before {
+        content: "";
+        position: absolute;
+        left: -29px;
+        top: 20px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--success-color);
+        box-shadow: 0 0 10px var(--success-color);
+    }
+
+    @media (max-width: 768px) {
+        .block::before {
+            left: -19px;
+        }
+    }
+</style>
+{% endblock %}
